@@ -1,0 +1,17 @@
+{
+  "name": "cup-cost-calculator",
+  "version": "1.0.0",
+  "description": "Cup manufacturing cost calculator",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8080",
+    "build-apk": "echo See BUILD.md for APK build instructions"
+  },
+  "keywords": [
+    "calculator",
+    "cost",
+    "manufacturing"
+  ],
+  "author": "",
+  "license": "MIT"
+}
