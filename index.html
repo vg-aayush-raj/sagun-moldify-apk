@@ -18,7 +18,7 @@
             id="rawMaterialKgCost"
             step="0.01"
             min="0"
-            value="152"
+            value="130"
             placeholder="Enter raw material cost per kg"
           />
           <div class="inline-result">
@@ -34,7 +34,7 @@
             id="grammage"
             step="0.1"
             min="0"
-            value="1.1"
+            value="1.2"
             placeholder="Enter grammage"
           />
         </div>
@@ -59,25 +59,157 @@
           />
         </div>
 
-        <button onclick="calculate()">Calculate</button>
+        <div class="input-group">
+          <label for="profitMargin">Profit Margin (%):</label>
+          <input
+            type="number"
+            id="profitMargin"
+            step="0.1"
+            min="0"
+            value="4"
+            placeholder="Enter profit margin percentage"
+          />
+        </div>
+
+        <!-- <button onclick="calculate()">Calculate</button> -->
       </div>
 
       <div class="results-section" id="results">
-        <h3>Results</h3>
-
-        <div class="result-item">
-          <span class="label">Raw Material Cost per Cup:</span>
-          <span class="value" id="rawMaterialCost">₹0.00</span>
+        <!-- GST Summary Box -->
+        <div class="gst-summary-box">
+          <h3>GST Summary</h3>
+          <div class="gst-summary-grid">
+            <div class="gst-item credit">
+              <span class="gst-label">GST Credit per Cup:</span>
+              <span class="gst-value" id="gstCreditSummary">₹0.00</span>
+            </div>
+            <div class="gst-item debit">
+              <span class="gst-label">GST Debit per Cup:</span>
+              <span class="gst-value" id="gstDebitSummary">₹0.00</span>
+            </div>
+            <div class="gst-item net">
+              <span class="gst-label">Net GST Impact:</span>
+              <span class="gst-value" id="netGstSummary">₹0.00</span>
+            </div>
+          </div>
         </div>
 
-        <div class="result-item">
-          <span class="label">Expense Cost per Cup:</span>
-          <span class="value" id="expenseCost">₹0.00</span>
+        <!-- Section 1: Pricing with GST -->
+        <div class="pricing-section">
+          <h3 class="section-title">📊 Pricing with GST</h3>
+
+          <div class="result-item">
+            <span class="label">Raw Material Cost per Cup:</span>
+            <span class="value" id="withGst_rawMaterial">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Expense Cost per Cup:</span>
+            <span class="value" id="withGst_expense">₹0.00</span>
+          </div>
+
+          <div class="result-item gst-credit-item">
+            <span class="label">GST Credit per Cup (18%):</span>
+            <span class="value" id="withGst_gstCredit">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Total Cost per Cup:</span>
+            <span class="value" id="withGst_totalCost">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label" id="withGst_profitLabel"
+              >Profit Amount (6%):</span
+            >
+            <span class="value" id="withGst_profit">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Selling Price (before GST):</span>
+            <span class="value" id="withGst_sellingPrice">₹0.00</span>
+          </div>
+
+          <div class="result-item gst-debit-item">
+            <span class="label">GST Debit on Sale (18%):</span>
+            <span class="value" id="withGst_gstDebit">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Net GST per Cup:</span>
+            <span class="value" id="withGst_netGst">₹0.00</span>
+          </div>
+
+          <div class="result-item highlight">
+            <span class="label">Final Selling Price (with GST):</span>
+            <span class="value" id="withGst_finalPrice">₹0.00</span>
+          </div>
         </div>
 
-        <div class="result-item highlight">
-          <span class="label">Total Cost per Cup:</span>
-          <span class="value" id="totalCost">₹0.00</span>
+        <!-- Section 2: Pricing without GST -->
+        <div class="pricing-section">
+          <h3 class="section-title">📋 Pricing without GST</h3>
+
+          <div class="result-item">
+            <span class="label">Raw Material Cost per Cup:</span>
+            <span class="value" id="withoutGst_rawMaterial">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Expense Cost per Cup:</span>
+            <span class="value" id="withoutGst_expense">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Total Cost per Cup:</span>
+            <span class="value" id="withoutGst_totalCost">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label" id="withoutGst_profitLabel"
+              >Profit Amount (6%):</span
+            >
+            <span class="value" id="withoutGst_profit">₹0.00</span>
+          </div>
+
+          <div class="result-item highlight">
+            <span class="label">Final Selling Price (without GST):</span>
+            <span class="value" id="withoutGst_finalPrice">₹0.00</span>
+          </div>
+        </div>
+
+        <!-- Section 3: Raw Material with GST + Cup without GST -->
+        <div class="pricing-section">
+          <h3 class="section-title">
+            🔄 Raw Material with GST + Cup without GST
+          </h3>
+
+          <div class="result-item">
+            <span class="label">Raw Material with GST (18%):</span>
+            <span class="value" id="hybrid_rawMaterialWithGst">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Expense Cost per Cup:</span>
+            <span class="value" id="hybrid_expense">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label">Total Cost per Cup:</span>
+            <span class="value" id="hybrid_totalCost">₹0.00</span>
+          </div>
+
+          <div class="result-item">
+            <span class="label" id="hybrid_profitLabel"
+              >Profit Amount (6%):</span
+            >
+            <span class="value" id="hybrid_profit">₹0.00</span>
+          </div>
+
+          <div class="result-item highlight">
+            <span class="label">Final Selling Price (without GST):</span>
+            <span class="value" id="hybrid_finalPrice">₹0.00</span>
+          </div>
         </div>
       </div>
     </div>
